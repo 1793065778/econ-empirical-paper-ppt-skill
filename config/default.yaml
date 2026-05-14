@@ -1,0 +1,117 @@
+# 默认配置：经管类实证论文汇报 PPT Skill
+
+language_style: "中文学术汇报风格"
+
+input:
+  required:
+    - "target_paper.pdf"
+  recommended:
+    - "standard_ppt.pptx"
+  optional:
+    - "requirements_image"
+    - "user_notes.md"
+    - "old_blueprint.md"
+    - "reference_papers"
+
+paper_scope:
+  supported_type: "经管类实证论文"
+  unsupported_action: "stop"
+  empirical_check: "basic"
+
+presentation:
+  default_duration_minutes: 30
+  page_rules:
+    under_20_minutes: "16-18"
+    around_30_minutes: "20-24"
+    around_40_minutes: "26-30"
+  default_page_count: 22
+  page_modules:
+    - "页面标题"
+    - "页面功能"
+    - "核心文字说明"
+    - "图表/证据设计"
+    - "本页结论"
+  speaker_notes: false
+  final_blueprint_self_contained: true
+  chart_evidence_design:
+    require_display_content: true
+    require_embedded_tables: true
+    require_embedded_formulas: true
+    require_embedded_mechanism_text: true
+    visible_source_citations: false
+
+style_learning:
+  mode: "style_profile_only"
+  conflict_priority: "target_paper"
+  learn:
+    - "页面模块"
+    - "标题写法"
+    - "正文密度"
+    - "表格呈现方式"
+    - "结论位置"
+    - "强调方式"
+  do_not_copy:
+    - "标准PPT具体内容"
+    - "与目标论文不匹配的页型"
+
+literature_expansion:
+  enabled_by_default: false
+  trigger: "only_when_user_explicitly_requests"
+  default_count: "3-5"
+  sources:
+    - "Google Scholar"
+    - "CNKI"
+  required_fields:
+    - "题名"
+    - "作者"
+    - "期刊"
+    - "年份"
+    - "链接或DOI"
+  use_in_ppt: "independent_extension_module"
+  extension_pages: "3-5"
+
+critique:
+  style: "审稿型批判"
+  focus:
+    - "识别策略"
+    - "变量构造"
+    - "数据质量"
+    - "机制检验"
+    - "异质性解释"
+    - "稳健性"
+    - "政策含义"
+    - "外推性"
+
+tables:
+  inventory_all_tables: true
+  transcribe_core_tables_only: true
+  output_markdown_tables: true
+  embed_core_tables_in_final_blueprint: true
+  visualization_code: false
+  failure_label: "【该表为机器转写，需人工校对】"
+  do_not_fabricate_numbers: true
+
+evidence_anchor:
+  style: "simple"
+  format: "来源：第X页 / 第X章 / 表X / 图X"
+  allowed_in_final_visible_page_modules: false
+
+checkpoints:
+  default_pause: false
+  pause_only_on_severe_risk: true
+  severe_risks:
+    - "论文主线无法判断"
+    - "目标论文不是经管类实证论文"
+    - "标准PPT风格提取失败"
+    - "表格严重错位"
+    - "外部文献信息不完整但用户要求扩展"
+    - "页数或结构明显异常"
+
+completion:
+  basic_checks:
+    - "输出文件齐全"
+    - "页数符合配置"
+    - "表格、公式与模型式已嵌入最终蓝图或标注需人工补充"
+    - "最终蓝图可见页面模块不含来源页码、章节或表号提示"
+    - "每页包含固定模块"
+    - "质量报告已生成"

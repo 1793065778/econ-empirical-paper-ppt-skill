@@ -1,0 +1,17 @@
+# 用户覆盖配置示例
+# 如不需要修改，保持空值或注释即可。
+
+# presentation:
+#   default_duration_minutes: 30
+#   default_page_count: 22
+
+# literature_expansion:
+#   enabled_by_default: false
+#   trigger: "only_when_user_explicitly_requests"
+
+# critique:
+#   style: "审稿型批判"
+
+# checkpoints:
+#   default_pause: false
+#   pause_only_on_severe_risk: true

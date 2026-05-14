@@ -1,0 +1,17 @@
+# User-provided papers, reference decks, generated reports, and local artifacts
+inputs/*
+!inputs/.gitkeep
+outputs/*
+!outputs/.gitkeep
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# Temporary files
+*.tmp
+*.bak
+~$*
